@@ -1,0 +1,571 @@
+{
+ "version": 1,
+ "size": 2048,
+ "res": 2,
+ "n": 1025,
+ "sector": 128,
+ "water_level": 0.0,
+ "districts": [
+  {
+   "id": "downtown",
+   "name": "Merkez",
+   "rect": [
+    0,
+    -200,
+    400,
+    200
+   ]
+  },
+  {
+   "id": "commercial",
+   "name": "Ticaret Bölgesi",
+   "rect": [
+    0,
+    200,
+    400,
+    440
+   ]
+  },
+  {
+   "id": "suburbs",
+   "name": "Maple Hills",
+   "rect": [
+    -340,
+    -130,
+    0,
+    370
+   ]
+  },
+  {
+   "id": "industrial",
+   "name": "Ironside Sanayi",
+   "rect": [
+    400,
+    200,
+    720,
+    640
+   ]
+  },
+  {
+   "id": "port",
+   "name": "Harbor Vale Limanı",
+   "rect": [
+    400,
+    -220,
+    730,
+    200
+   ]
+  },
+  {
+   "id": "pinecreek",
+   "name": "Pine Creek",
+   "rect": [
+    -880,
+    80,
+    -640,
+    330
+   ]
+  },
+  {
+   "id": "desert",
+   "name": "Kızıl Vadi",
+   "rect": [
+    -1024,
+    540,
+    -260,
+    1024
+   ]
+  },
+  {
+   "id": "mountains",
+   "name": "Granit Dağları",
+   "rect": [
+    -1024,
+    -1024,
+    -560,
+    -420
+   ]
+  },
+  {
+   "id": "forest",
+   "name": "Kuzgun Ormanı",
+   "rect": [
+    -1024,
+    -420,
+    -380,
+    540
+   ]
+  },
+  {
+   "id": "beach",
+   "name": "Gümüş Kumsal",
+   "rect": [
+    400,
+    -900,
+    760,
+    -220
+   ]
+  },
+  {
+   "id": "lake",
+   "name": "Ayna Gölü",
+   "rect": [
+    -720,
+    -830,
+    -400,
+    -560
+   ]
+  },
+  {
+   "id": "southshore",
+   "name": "Güney Kıyısı",
+   "rect": [
+    -260,
+    640,
+    760,
+    1024
+   ]
+  },
+  {
+   "id": "northwoods",
+   "name": "Kuzey Tepeleri",
+   "rect": [
+    -400,
+    -1024,
+    400,
+    -220
+   ]
+  }
+ ],
+ "locations": {
+  "player_home": {
+   "name": "Ev — Akasya Sk. 14",
+   "x": -210,
+   "z": 168,
+   "rot": 0,
+   "type": "home",
+   "y": 1.0
+  },
+  "rahim_diner": {
+   "name": "Rahim'in Lokantası",
+   "x": 120,
+   "z": 309,
+   "rot": 0,
+   "type": "diner",
+   "y": 1.0
+  },
+  "lena_garage": {
+   "name": "Lena'nın Garajı",
+   "x": 520,
+   "z": 331,
+   "rot": 0,
+   "type": "garage",
+   "y": 1.0
+  },
+  "gun_shop": {
+   "name": "Demir & Barut Silah",
+   "x": 280,
+   "z": -69,
+   "rot": 0,
+   "type": "gunshop",
+   "y": 1.0
+  },
+  "clothing_store": {
+   "name": "Stil Atölyesi",
+   "x": 200,
+   "z": 389,
+   "rot": 0,
+   "type": "clothing",
+   "y": 1.0
+  },
+  "police_station": {
+   "name": "Harbor Vale Emniyet Merkezi",
+   "x": 40,
+   "z": -149,
+   "rot": 0,
+   "type": "police",
+   "y": 1.0
+  },
+  "hospital": {
+   "name": "St. Clare Hastanesi",
+   "x": 330,
+   "z": 229,
+   "rot": 0,
+   "type": "hospital",
+   "y": 0.96
+  },
+  "nightclub": {
+   "name": "Vortex Gece Kulübü",
+   "x": 360,
+   "z": 51,
+   "rot": 0,
+   "type": "nightclub",
+   "y": 0.96
+  },
+  "warehouse7": {
+   "name": "Depo 7",
+   "x": 600,
+   "z": 549,
+   "rot": 0,
+   "type": "warehouse",
+   "y": 1.0
+  },
+  "emre_apartment": {
+   "name": "Emre'nin Dairesi",
+   "x": 120,
+   "z": -29,
+   "rot": 0,
+   "type": "apartment",
+   "y": 0.96
+  },
+  "anchor_hq": {
+   "name": "Siyah Çapa Ofisi",
+   "x": 600,
+   "z": 131,
+   "rot": 0,
+   "type": "office",
+   "y": 0.96
+  },
+  "cabin": {
+   "name": "Göl Kulübesi",
+   "x": -690,
+   "z": -585,
+   "rot": 0,
+   "type": "cabin",
+   "y": 56.74
+  },
+  "marina": {
+   "name": "Kuzey Marina",
+   "x": 712,
+   "z": -390,
+   "rot": 0,
+   "type": "marina",
+   "y": 1.17
+  },
+  "helipad": {
+   "name": "Liman Helipadi",
+   "x": 600,
+   "z": -140,
+   "rot": 0,
+   "type": "helipad",
+   "y": 0.99
+  },
+  "court": {
+   "name": "Park Basketbol Sahası",
+   "x": 40,
+   "z": 400,
+   "rot": 0,
+   "type": "court",
+   "y": 1.0
+  },
+  "fishing_pier": {
+   "name": "Güney İskelesi",
+   "x": 470,
+   "z": 930,
+   "rot": 0,
+   "type": "pier",
+   "y": 0.71
+  },
+  "street_race": {
+   "name": "Şehir Yarışı Başlangıcı",
+   "x": 240,
+   "z": -200,
+   "rot": 0,
+   "type": "race",
+   "y": 0.96
+  },
+  "offroad_race": {
+   "name": "Kızıl Vadi Arazi Yarışı",
+   "x": -600,
+   "z": 812,
+   "rot": 0,
+   "type": "race",
+   "y": 4.12
+  },
+  "summit": {
+   "name": "Granit Zirvesi",
+   "x": -800,
+   "z": -800,
+   "rot": 0,
+   "type": "summit",
+   "y": 121.88
+  },
+  "hunting_lodge": {
+   "name": "Avcı Kulübesi",
+   "x": -720,
+   "z": -120,
+   "rot": 0,
+   "type": "hunting",
+   "y": 1.4
+  },
+  "pine_gas": {
+   "name": "Pine Creek Benzinlik",
+   "x": -700,
+   "z": 262,
+   "rot": 0,
+   "type": "gas",
+   "y": 4.27
+  },
+  "desert_gas": {
+   "name": "Kızıl Vadi Benzinlik",
+   "x": -560,
+   "z": 790,
+   "rot": 0,
+   "type": "gas",
+   "y": 4.25
+  },
+  "beach": {
+   "name": "Gümüş Kumsal",
+   "x": 640,
+   "z": -560,
+   "rot": 0,
+   "type": "beach",
+   "y": 1.4
+  },
+  "lighthouse": {
+   "name": "Eski Fener",
+   "x": 700,
+   "z": -740,
+   "rot": 0,
+   "type": "landmark",
+   "y": 1.07
+  }
+ },
+ "river": [
+  [
+   -560,
+   -640
+  ],
+  [
+   -500,
+   -560
+  ],
+  [
+   -470,
+   -450
+  ],
+  [
+   -440,
+   -200
+  ],
+  [
+   -452,
+   50
+  ],
+  [
+   -470,
+   300
+  ],
+  [
+   -420,
+   520
+  ],
+  [
+   -250,
+   700
+  ],
+  [
+   -50,
+   820
+  ],
+  [
+   150,
+   900
+  ],
+  [
+   210,
+   1010
+  ]
+ ],
+ "lake": {
+  "x": -560,
+  "z": -700,
+  "rx": 140,
+  "rz": 100
+ },
+ "collectibles": [
+  {
+   "id": "card_00",
+   "x": -805,
+   "y": 122.88,
+   "z": -795
+  },
+  {
+   "id": "card_01",
+   "x": 700,
+   "y": 1.91,
+   "z": -748
+  },
+  {
+   "id": "card_02",
+   "x": 470,
+   "y": 1.0,
+   "z": 985
+  },
+  {
+   "id": "card_03",
+   "x": -690,
+   "y": 58.02,
+   "z": -600
+  },
+  {
+   "id": "card_04",
+   "x": -860,
+   "y": 39.35,
+   "z": 905
+  },
+  {
+   "id": "card_05",
+   "x": -480,
+   "y": 30.98,
+   "z": 942
+  },
+  {
+   "id": "card_06",
+   "x": -760,
+   "y": 5.27,
+   "z": 260
+  },
+  {
+   "id": "card_07",
+   "x": 130,
+   "y": 2.0,
+   "z": 410
+  },
+  {
+   "id": "card_08",
+   "x": -450,
+   "y": 1.0,
+   "z": 48
+  },
+  {
+   "id": "card_09",
+   "x": -345,
+   "y": 1.0,
+   "z": 600
+  },
+  {
+   "id": "card_10",
+   "x": 640,
+   "y": 2.4,
+   "z": -560
+  },
+  {
+   "id": "card_11",
+   "x": 690,
+   "y": 1.96,
+   "z": 290
+  },
+  {
+   "id": "card_12",
+   "x": -100,
+   "y": 2.36,
+   "z": -620
+  },
+  {
+   "id": "card_13",
+   "x": 240,
+   "y": 1.96,
+   "z": -205
+  },
+  {
+   "id": "card_14",
+   "x": -330,
+   "y": 1.96,
+   "z": 360
+  },
+  {
+   "id": "card_15",
+   "x": 380,
+   "y": 1.99,
+   "z": 600
+  },
+  {
+   "id": "card_16",
+   "x": -950,
+   "y": 9.78,
+   "z": 760
+  },
+  {
+   "id": "card_17",
+   "x": -560,
+   "y": 58.19,
+   "z": -870
+  },
+  {
+   "id": "card_18",
+   "x": 20,
+   "y": 1.96,
+   "z": -190
+  },
+  {
+   "id": "card_19",
+   "x": 560,
+   "y": 1.96,
+   "z": 595
+  }
+ ],
+ "chests": [
+  {
+   "id": "chest_00",
+   "x": 790,
+   "y": -5.3,
+   "z": -520
+  },
+  {
+   "id": "chest_01",
+   "x": 820,
+   "y": -11.3,
+   "z": -640
+  },
+  {
+   "id": "chest_02",
+   "x": 760,
+   "y": -2.46,
+   "z": -300
+  },
+  {
+   "id": "chest_03",
+   "x": -560,
+   "y": -6.6,
+   "z": -700
+  },
+  {
+   "id": "chest_04",
+   "x": -600,
+   "y": -6.6,
+   "z": -680
+  },
+  {
+   "id": "chest_05",
+   "x": -520,
+   "y": -6.6,
+   "z": -720
+  },
+  {
+   "id": "chest_06",
+   "x": 300,
+   "y": -6.26,
+   "z": 990
+  },
+  {
+   "id": "chest_07",
+   "x": 600,
+   "y": -5.24,
+   "z": 1000
+  },
+  {
+   "id": "chest_08",
+   "x": 850,
+   "y": -8.6,
+   "z": 100
+  },
+  {
+   "id": "chest_09",
+   "x": 880,
+   "y": -8.6,
+   "z": -200
+  }
+ ],
+ "city_name": "Harbor Vale"
+}

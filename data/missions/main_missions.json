@@ -1,0 +1,228 @@
+{
+"missions": [
+{
+ "id": "m01_eve_donus", "type": "main", "name": "Eve Dönüş", "subtitle": "Harbor Vale, altı yıl sonra",
+ "giver": "Rahim", "desc": "Altı yıl denizde kaldıktan sonra Harbor Vale'e döndün. Kardeşin Emre'nin cenazesi geçen hafta kalktı. Rahim seni lokantasında bekliyor.",
+ "start": {"loc": "player_home", "off": [6, 0, 11]}, "requires": [],
+ "reward": {"money": 350, "skills": {"driving": 3}},
+ "objectives": [
+  {"type": "dialogue", "lines": [
+   {"speaker": "Aras", "text": "Altı yıl... Şehir hâlâ aynı kokuyor. Pas, deniz ve yalan."},
+   {"speaker": "Aras", "text": "Rahim lokantada bekliyor. Arabam evin önünde olmalı."}]},
+  {"type": "spawn", "actors": [{"id": "rahim", "kind": "npc", "role": "ally", "name": "Rahim", "at": {"loc": "door:rahim_diner", "off": [1.5, 0, 1.5]}, "behavior": "idle",
+    "appearance": {"face": 4, "hair": 0, "hair_color": 4, "beard": 4, "skin": 3, "top": 1, "top_color": "#5a4a3a", "bottom_color": "#2a2a2a", "build": 1.15}}]},
+  {"type": "goto", "text": "Rahim'in Lokantası'na git.", "target": {"loc": "door:rahim_diner"}, "radius": 9, "checkpoint": true},
+  {"type": "talk", "text": "Rahim ile konuş.", "actor": "rahim", "lines": [
+   {"speaker": "Rahim", "text": "Aras... Evlat. Gel buraya. Keşke seni böyle bir zamanda görmeseydim."},
+   {"speaker": "Aras", "text": "Polis ne diyor Rahim? Bana sadece 'iş kazası' yazdılar."},
+   {"speaker": "Rahim", "text": "Limanda, gece vardiyasında vinçten düştü dediler. Ama Emre o gece vardiyada değildi."},
+   {"speaker": "Rahim", "text": "Dosyayı Yüzbaşı Morrow kapattı. İki günde. Soru soran herkese de kapıyı gösterdi."},
+   {"speaker": "Rahim", "text": "Emre son aylarda Lena'yla çok vakit geçiriyordu. Ironside'daki garajda. Onunla konuş."},
+   {"speaker": "Rahim", "text": "Ve Aras... dikkatli ol. Bu şehirde bazı soruların bedeli ağır."}]},
+  {"type": "goto", "text": "Ironside'daki Lena'nın Garajı'na git.", "target": {"loc": "lena_garage", "off": [0, 0, 6]}, "radius": 9, "checkpoint": true},
+  {"type": "spawn", "actors": [{"id": "lena", "kind": "npc", "role": "ally", "name": "Lena", "at": {"loc": "lena_garage", "off": [2, 0, 4]}, "behavior": "idle",
+    "appearance": {"face": 0, "hair": 4, "hair_color": 1, "beard": 0, "skin": 2, "top": 0, "top_color": "#2e4a66", "bottom_color": "#2e4a66", "build": 0.9, "height": 0.95}}]},
+  {"type": "talk", "text": "Lena ile konuş.", "actor": "lena", "lines": [
+   {"speaker": "Lena", "text": "Sen Aras olmalısın. Aynı inatçı çene. Emre senden çok bahsederdi."},
+   {"speaker": "Aras", "text": "Kardeşime ne oldu Lena?"},
+   {"speaker": "Lena", "text": "Bilmiyorum. Ama ölmeden önce limandaki 'Siyah Çapa' şirketiyle ilgili bir şeyler kurcalıyordu."},
+   {"speaker": "Lena", "text": "Hale'in şirketi. Liman onun, polis onun, belki şehir de onun."},
+   {"speaker": "Lena", "text": "Bana yardım et, ben de sana yardım edeyim. Yarın bir teslimat işim var. Hazır olunca uğra."}]}
+ ],
+ "after_messages": [{"from": "Lena", "text": "Garaja uğradığında teslimat işi hazır. Hızlı ama dikkatli sürmen gerek."}]
+},
+{
+ "id": "m02_eski_dostlar", "type": "main", "name": "Eski Dostlar", "subtitle": "Lena'nın teslimatı",
+ "giver": "Lena", "desc": "Lena'nın müşterisine bir sedan teslim et. Süre kısıtlı ve araç hasarsız ulaşmalı.",
+ "start": {"loc": "lena_garage", "off": [0, 0, 9]}, "requires": ["m01_eve_donus"],
+ "reward": {"money": 650, "skills": {"driving": 6}},
+ "objectives": [
+  {"type": "dialogue", "lines": [
+   {"speaker": "Lena", "text": "Şu Corvin'i limana, Siyah Çapa ofisinin önüne götür. Müşteri bekliyor."},
+   {"speaker": "Lena", "text": "Üç dakikan var ve tek çizik bile istemiyorlar. Yolda gözünü dört aç."},
+   {"speaker": "Aras", "text": "Siyah Çapa mı? Senin müşterin onlar mı?"},
+   {"speaker": "Lena", "text": "Ironside'da herkesin müşterisi onlar. İçeriye bir bakış atmak için daha iyi bir bahane bulamazsın."}]},
+  {"type": "spawn", "actors": [{"id": "car", "kind": "vehicle", "vid": "sedan", "color": "#7a1f22", "at": {"loc": "lena_garage", "off": [-4, 0, 9]}, "yaw": 1.57}]},
+  {"type": "enter_vehicle", "text": "Teslim edilecek araca bin.", "actor": "car", "require_vehicle": "car"},
+  {"type": "drive_to", "text": "Aracı Siyah Çapa ofisine teslim et.", "actor": "car", "target": {"loc": "door:anchor_hq", "off": [0, 0, 6]}, "radius": 8, "time_limit": 190, "min_health": 0.55},
+  {"type": "spawn", "actors": [{"id": "dex", "kind": "npc", "role": "ally", "name": "Dex", "at": {"loc": "door:anchor_hq", "off": [3, 0, 3]}, "behavior": "idle", "weapon": "pistol",
+    "appearance": {"face": 3, "hair": 0, "hair_color": 0, "beard": 3, "skin": 1, "top": 3, "top_color": "#111111", "bottom_color": "#111111", "build": 1.18, "height": 1.06}}]},
+  {"type": "talk", "text": "Müşteriyle konuş.", "actor": "dex", "release": ["car"], "lines": [
+   {"speaker": "Dex", "text": "Lena'nın yeni çocuğu ha? Zamanında gelmişsin. Bay Hale dakikliği sever."},
+   {"speaker": "Aras", "text": "Bay Hale burada mı?"},
+   {"speaker": "Dex", "text": "Bay Hale seninle konuşmaz, evlat. Bir gün konuşursa da dua et ki iyi bir gün olsun."},
+   {"speaker": "Dex", "text": "Bir şey daha... Yüzün tanıdık. Emre Demir'le akrabalığın var mı?"},
+   {"speaker": "Aras", "text": "Hayır. Sadece şoförüm."},
+   {"speaker": "Dex", "text": "İyi. Çünkü Demir'ler bu limanda pek şanslı değildir. Yürü."}]},
+  {"type": "despawn", "actors": ["dex"]}
+ ],
+ "after_messages": [{"from": "Rahim", "text": "Emre'nin dairesinin anahtarı bende, merkezdeki binada. Bir göz at oğlum. Sana babanın eski tabancasını da bıraktım, kapının yanında."}]
+},
+{
+ "id": "m03_izler", "type": "main", "name": "İzler", "subtitle": "Emre'nin dairesi",
+ "giver": "Rahim", "desc": "Emre'nin dairesini ara ve neyin peşinde olduğunu öğren.",
+ "start": {"loc": "door:emre_apartment", "off": [3, 0, 3]}, "requires": ["m02_eski_dostlar"],
+ "reward": {"money": 800, "skills": {"shooting": 4}},
+ "objectives": [
+  {"type": "give_weapon", "weapon": "pistol", "ammo": 48},
+  {"type": "dialogue", "lines": [
+   {"speaker": "Aras", "text": "Babamın eski tabancası... Rahim bunu yıllarca saklamış."},
+   {"speaker": "Aras", "text": "[2] tuşu tabanca. Sağ tık nişan, sol tık ateş. Umarım kullanmam gerekmez."}]},
+  {"type": "investigate", "text": "Emre'nin dairesinde ipucu ara", "go_text": "Emre'nin dairesine gir.", "interior": "emre_apartment", "checkpoint": true, "clues": [
+   {"at": [2.6, 0.0, -2.0], "label": "Not defterini incele", "text": "Emre'nin not defteri: 'H. — Depo 7, Salı gecesi. Konteynerler gümrükten hiç geçmiyor. M. her ay zarf alıyor.'"},
+   {"at": [-2.8, 0.0, 1.5], "label": "Fotoğrafa bak", "text": "Bir fotoğraf: Emre ve tanımadığım bir kadın. Arkasında 'C. Dunn — Harbor Vale Gazetesi' yazıyor."},
+   {"at": [0.5, 0.0, 3.0], "label": "Telefon faturasını oku", "text": "Telefon faturası: Emre son haftasında defalarca aynı numarayı aramış. Not düşmüş: 'Yaşlı Sam — göl kulübesi.'"}]},
+  {"type": "message", "from": "Bilinmeyen Numara", "text": "Ölü adamların eşyalarını karıştırmak sağlığa zararlıdır. Şehri terk et, Demir."},
+  {"type": "dialogue", "lines": [{"speaker": "Aras", "text": "Beni izliyorlar. Dışarı çıkarken dikkatli olmalıyım."}]},
+  {"type": "goto", "text": "Binadan çık.", "target": {"loc": "door:emre_apartment", "off": [0, 0, 2]}, "radius": 6},
+  {"type": "spawn", "actors": [{"group": "ambush", "kind": "npc", "role": "enemy", "weapon": "pistol", "count": 3, "spread": 14, "at": {"loc": "door:emre_apartment", "off": [0, 0, 16]}, "behavior": "enemy", "accuracy": 0.22}]},
+  {"type": "kill", "text": "Pusucuları etkisiz hâle getir", "group": ["ambush"], "checkpoint": true},
+  {"type": "dialogue", "lines": [
+   {"speaker": "Aras", "text": "Siyah Çapa adamları. Demek ki Emre doğru bir şeyin peşindeymiş."},
+   {"speaker": "Aras", "text": "Polis gelmeden buradan uzaklaşmalıyım."}]}
+ ],
+ "after_messages": [{"from": "Lena", "text": "Dex'in kuryelerinden biri limandan çıkıyor. Emre'nin kayıp kamerası onlarda olabilir. Hemen ara beni!"}]
+},
+{
+ "id": "m04_takip", "type": "main", "name": "Takip", "subtitle": "Kurye",
+ "giver": "Lena", "desc": "Siyah Çapa kuryesini durdur ve Emre'nin kamerasını geri al.",
+ "start": {"loc": "lena_garage", "off": [0, 0, 9]}, "requires": ["m03_izler"],
+ "reward": {"money": 1000, "skills": {"driving": 8}},
+ "objectives": [
+  {"type": "dialogue", "lines": [
+   {"speaker": "Lena", "text": "Kurye gri bir Halden GT'de. Liman yolundan çıkıp şehre doğru gidiyor."},
+   {"speaker": "Lena", "text": "Garajdaki motosikleti al, daha çevik. Arabayı durdurmak için lastiklerine ya da motoruna ateş et."},
+   {"speaker": "Aras", "text": "Ateş mi? Şehrin ortasında?"},
+   {"speaker": "Lena", "text": "Polis görürse başın derde girer. Seçim senin."}]},
+  {"type": "spawn", "actors": [{"id": "courier", "kind": "vehicle", "vid": "sports", "color": "#6b6e74", "at": {"pos": [480, 250]}, "yaw": 0.0, "driver": "cruise"}]},
+  {"type": "enter_vehicle", "text": "Bir araca bin.", "actor": "any"},
+  {"type": "ai", "actor": "courier", "behavior": "flee", "speed": 22},
+  {"type": "pursue", "text": "Kuryeyi durdur", "actor": "courier", "stop_health": 0.35, "escape_dist": 420, "speed": 22, "checkpoint": true},
+  {"type": "spawn", "actors": [{"id": "camera", "kind": "pickup", "label": "Kamerayı al", "at": {"actor": "courier", "off": [2.5, 0, 0]}}]},
+  {"type": "dialogue", "lines": [{"speaker": "Aras", "text": "Sürücü kaçıyor. Kamera hâlâ araçta olmalı."}]},
+  {"type": "collect", "text": "Emre'nin kamerasını al.", "actors": ["camera"]},
+  {"type": "dialogue", "lines": [
+   {"speaker": "Aras", "text": "Son kayıt... Depo 7. Konteynerlerden silah sandıkları indiriliyor. Ve bir polis üniforması: Morrow."},
+   {"speaker": "Aras", "text": "Emre bunu bu yüzden öldü. Depo 7'yi kendi gözlerimle görmeliyim."}]}
+ ],
+ "after_messages": [{"from": "Lena", "text": "Depo 7 Ironside'ın güney ucunda. Gece git. Yalnız gitme demek isterdim ama seni tanıyorum."}]
+},
+{
+ "id": "m05_depo7", "type": "main", "name": "Depo 7", "subtitle": "Gece baskını",
+ "giver": "Lena", "desc": "Depo 7'ye sız, kanıt bul ve sağ çık.",
+ "start": {"loc": "lena_garage", "off": [0, 0, 9]}, "requires": ["m04_takip"],
+ "reward": {"money": 1500, "skills": {"shooting": 8}, "weapons": ["rifle"]},
+ "objectives": [
+  {"type": "time", "hour": 22.5, "only_if_day": true},
+  {"type": "dialogue", "lines": [
+   {"speaker": "Lena", "text": "Al şunu: pompalı tüfek. Babamdan kaldı, umarım ihtiyacın olmaz."},
+   {"speaker": "Aras", "text": "Teşekkürler Lena. Sabaha kadar dönmezsem Rahim'e haber ver."}]},
+  {"type": "give_weapon", "weapon": "shotgun", "ammo": 24},
+  {"type": "goto", "text": "Depo 7'ye git.", "target": {"loc": "door:warehouse7", "off": [0, 0, 30]}, "radius": 14, "checkpoint": true},
+  {"type": "spawn", "actors": [
+   {"group": "guards", "kind": "npc", "role": "enemy", "weapon": "pistol", "count": 4, "spread": 16, "at": {"loc": "door:warehouse7", "off": [0, 0, 10]}, "behavior": "guard", "accuracy": 0.25},
+   {"group": "guards2", "kind": "npc", "role": "enemy", "weapon": "shotgun", "count": 2, "spread": 8, "at": {"loc": "door:warehouse7", "off": [-14, 0, 6]}, "behavior": "guard", "accuracy": 0.3}]},
+  {"type": "kill", "text": "Depo bekçilerini etkisiz hâle getir", "group": ["guards", "guards2"]},
+  {"type": "investigate", "text": "Depoda kanıt ara", "go_text": "Depo 7'ye gir.", "interior": "warehouse7", "checkpoint": true, "clues": [
+   {"at": [4.0, 0.0, -6.0], "label": "Sandığı incele", "text": "Askerî sınıf tüfekler. Seri numaraları kazınmış. Etikette: 'Siyah Çapa Lojistik — Tarım Makineleri'."},
+   {"at": [-6.0, 0.0, 4.0], "label": "Defteri al", "text": "Hesap defteri! Ödemeler: 'R. Morrow — aylık', 'Gümrük — 3. kapı', 'Dex — temizlik: E.D.' Emre Demir..."}]},
+  {"type": "set_wanted", "level": 2},
+  {"type": "dialogue", "lines": [{"speaker": "Aras", "text": "Sirenler! Biri polisi aramış. Morrow'un adamları olabilir. Kaçmalıyım!"}]},
+  {"type": "lose_wanted", "text": "Polisi atlat.", "checkpoint": true}
+ ],
+ "after_messages": [{"from": "Claire Dunn", "text": "Emre'nin kardeşi sen olmalısın. Bende bir şeyler var, sende de defter. Vortex Kulübü önünde buluşalım. Acele et, takip ediliyorum."}]
+},
+{
+ "id": "m06_gazeteci", "type": "main", "name": "Gazeteci", "subtitle": "Claire Dunn",
+ "giver": "Claire", "desc": "Gazeteci Claire Dunn'ı Siyah Çapa'nın tetikçilerinden kurtar ve güvenli eve götür.",
+ "start": {"loc": "door:nightclub", "off": [0, 0, 8]}, "requires": ["m05_depo7"],
+ "reward": {"money": 1800, "skills": {"driving": 6, "shooting": 4}},
+ "objectives": [
+  {"type": "spawn", "actors": [{"id": "claire", "kind": "npc", "role": "ally", "name": "Claire Dunn", "at": {"loc": "door:nightclub", "off": [2, 0, 3]}, "behavior": "idle", "health": 160,
+    "appearance": {"face": 0, "hair": 4, "hair_color": 5, "beard": 0, "skin": 0, "top": 1, "top_color": "#c9b38a", "bottom_color": "#2a2a33", "build": 0.88, "height": 0.96}}]},
+  {"type": "talk", "text": "Claire Dunn ile konuş.", "actor": "claire", "lines": [
+   {"speaker": "Claire", "text": "Aras Demir. Emre seni anlatırken abartmamış. Defter sende mi?"},
+   {"speaker": "Aras", "text": "Sende. Emre'yle ne yapıyordunuz?"},
+   {"speaker": "Claire", "text": "Bir haber. Hale'in limandan silah kaçırdığını, Morrow'un da örtbas ettiğini kanıtlayacaktık. Emre içerideki kaynağımdı."},
+   {"speaker": "Claire", "text": "Ama kanıt yetmez, tanık lazım. Yaşlı Sam olayı gördü. Ve şimdi... sanırım arkadaşlarımız geldi."}]},
+  {"type": "spawn", "actors": [
+   {"group": "hitmen", "kind": "npc", "role": "enemy", "weapon": "pistol", "count": 3, "spread": 18, "at": {"loc": "door:nightclub", "off": [0, 0, 28]}, "behavior": "enemy", "accuracy": 0.24},
+   {"id": "getaway", "kind": "vehicle", "vid": "suv", "color": "#1f1f1f", "at": {"loc": "door:nightclub", "off": [-6, 0, 10]}, "yaw": 1.57}]},
+  {"type": "kill", "text": "Claire'i koru ve tetikçileri durdur", "group": ["hitmen"], "protect": ["claire"], "checkpoint": true},
+  {"type": "ai", "actor": "claire", "behavior": "follow"},
+  {"type": "enter_vehicle", "text": "Claire ile birlikte bir araca bin.", "actor": "any"},
+  {"type": "spawn", "actors": [{"id": "chaser", "kind": "vehicle", "vid": "suv", "color": "#111111", "at": {"loc": "door:nightclub", "off": [0, 0, 60]}, "driver": "chase", "speed": 24}]},
+  {"type": "drive_to", "text": "Claire'i Rahim'in Lokantası'na götür.", "target": {"loc": "door:rahim_diner", "off": [0, 0, 6]}, "radius": 9, "passenger": "claire"},
+  {"type": "dialogue", "release": ["claire"], "lines": [
+   {"speaker": "Rahim", "text": "Çabuk içeri! Arka oda güvenli."},
+   {"speaker": "Claire", "text": "Teşekkür ederim Aras. Defteri yayınlamadan önce Sam'in ifadesine ihtiyacım var."},
+   {"speaker": "Claire", "text": "Sam, Ayna Gölü'nün kenarındaki kulübede saklanıyor. Dağ yolundan git, şehir yolları izleniyor."}]},
+  {"type": "despawn", "actors": ["claire", "chaser"]}
+ ],
+ "after_messages": [{"from": "Claire Dunn", "text": "Sam paranoyak biridir. Ona Emre'nin 'mavi şapka' dediğini söyle, sana güvenir."}]
+},
+{
+ "id": "m07_gol_kulubesi", "type": "main", "name": "Göl Kulübesi", "subtitle": "Tanık",
+ "giver": "Claire", "desc": "Granit Dağları'ndaki göl kulübesine git, tanık Sam'i bul ve onu koru.",
+ "start": {"loc": "door:rahim_diner", "off": [4, 0, 6]}, "requires": ["m06_gazeteci"],
+ "reward": {"money": 2000, "skills": {"stamina": 6, "shooting": 6}},
+ "objectives": [
+  {"type": "goto", "text": "Ayna Gölü'ndeki kulübeye git.", "target": {"loc": "cabin", "off": [0, 0, 6]}, "radius": 12, "checkpoint": true},
+  {"type": "spawn", "actors": [{"id": "sam", "kind": "npc", "role": "ally", "name": "Yaşlı Sam", "at": {"loc": "cabin", "off": [3, 0, 3]}, "behavior": "idle", "health": 140,
+    "appearance": {"face": 4, "hair": 0, "hair_color": 4, "beard": 4, "skin": 1, "top": 1, "top_color": "#4f5a2e", "bottom_color": "#3a3226", "build": 1.0, "height": 0.97, "hat": true}}]},
+  {"type": "talk", "text": "Yaşlı Sam ile konuş.", "actor": "sam", "lines": [
+   {"speaker": "Sam", "text": "Bir adım daha atma! Kimsin sen?"},
+   {"speaker": "Aras", "text": "Emre'nin kardeşiyim. Mavi şapka... Emre sana öyle derdi."},
+   {"speaker": "Sam", "text": "...Tanrım. Aynı gözler. O gece rıhtımdaydım, Aras. Emre kamerayla konteynerleri çekiyordu."},
+   {"speaker": "Sam", "text": "Dex onu yakaladı. Hale de oradaydı, arabadan inmedi bile. Sadece başını salladı."},
+   {"speaker": "Sam", "text": "Sonra Morrow geldi, 'kaza' raporunu oracıkta yazdı. Ben her şeyi gördüm ve o günden beri saklanıyorum."},
+   {"speaker": "Sam", "text": "İfade veririm. Ama önce buradan sağ çıkmamız gerek... Duydun mu? Motor sesleri."}]},
+  {"type": "spawn", "actors": [{"group": "dexmen", "kind": "npc", "role": "enemy", "weapon": "rifle", "count": 3, "spread": 22, "at": {"loc": "cabin", "off": [0, 0, 40]}, "behavior": "enemy", "accuracy": 0.2},
+   {"group": "dexmen2", "kind": "npc", "role": "enemy", "weapon": "shotgun", "count": 2, "spread": 14, "at": {"loc": "cabin", "off": [-30, 0, 10]}, "behavior": "enemy", "accuracy": 0.26}]},
+  {"type": "kill", "text": "Sam'i koru, saldırganları durdur", "group": ["dexmen", "dexmen2"], "protect": ["sam"], "checkpoint": true},
+  {"type": "dialogue", "release": ["sam"], "lines": [
+   {"speaker": "Sam", "text": "Hâlâ yaşıyoruz. Lanet olsun, hâlâ yaşıyoruz!"},
+   {"speaker": "Aras", "text": "Claire seni alacak Sam. İfadeni ver. Gerisini bana bırak."},
+   {"speaker": "Sam", "text": "Hale bu gece limandan son sevkiyatı çıkarıyor. Kaçacak, Aras. Yarın artık Harbor Vale'de olmayacak."}]},
+  {"type": "despawn", "actors": ["sam"]}
+ ],
+ "after_messages": [{"from": "Claire Dunn", "text": "Sam güvende, ifadesini aldım. Haber sabah çıkıyor. Hale'i durdurursan Morrow da yanar. Kendine dikkat et."}]
+},
+{
+ "id": "m08_kirik_liman", "type": "main", "name": "Kırık Liman", "subtitle": "Son sevkiyat",
+ "giver": "Lena", "desc": "Limana git, Dex'i ve Siyah Çapa'yı durdur, Hale'in kaçmasını engelle.",
+ "start": {"loc": "lena_garage", "off": [0, 0, 9]}, "requires": ["m07_gol_kulubesi"],
+ "reward": {"money": 5000, "skills": {"shooting": 10, "driving": 6}, "flags": ["story_finished"]},
+ "objectives": [
+  {"type": "time", "hour": 23.0},
+  {"type": "weather", "weather": "storm"},
+  {"type": "dialogue", "lines": [
+   {"speaker": "Lena", "text": "Fırtına çıkıyor. Hale tekneleri bu havada kullanamaz, rıhtımdaki ofisten SUV ile çıkacak."},
+   {"speaker": "Lena", "text": "Al, AR-7 için ekstra şarjör. Bitir şu işi Aras. Emre için."}]},
+  {"type": "give_weapon", "weapon": "rifle", "ammo": 120},
+  {"type": "goto", "text": "Siyah Çapa ofisine git.", "target": {"loc": "door:anchor_hq", "off": [0, 0, 26]}, "radius": 16, "checkpoint": true},
+  {"type": "spawn", "actors": [
+   {"group": "port1", "kind": "npc", "role": "enemy", "weapon": "rifle", "count": 4, "spread": 18, "at": {"loc": "door:anchor_hq", "off": [0, 0, 6]}, "behavior": "guard", "accuracy": 0.24},
+   {"group": "port2", "kind": "npc", "role": "enemy", "weapon": "shotgun", "count": 3, "spread": 12, "at": {"loc": "door:anchor_hq", "off": [25, 0, 0]}, "behavior": "guard", "accuracy": 0.28},
+   {"id": "dex", "kind": "npc", "role": "enemy", "name": "Dex", "weapon": "shotgun", "health": 420, "accuracy": 0.35, "at": {"loc": "door:anchor_hq", "off": [-6, 0, 4]}, "behavior": "guard", "cash": 500,
+    "appearance": {"face": 3, "hair": 0, "hair_color": 0, "beard": 3, "skin": 1, "top": 3, "top_color": "#111111", "bottom_color": "#111111", "build": 1.18, "height": 1.06}}]},
+  {"type": "kill", "text": "Siyah Çapa adamlarını ve Dex'i etkisiz hâle getir", "targets": ["port1_0", "port1_1", "port1_2", "port1_3", "port2_0", "port2_1", "port2_2", "dex"], "checkpoint": true},
+  {"type": "dialogue", "lines": [
+   {"speaker": "Aras", "text": "Dex bitti. Hale nerede?"},
+   {"speaker": "Aras", "text": "Siyah bir SUV kuzey kapısından çıkıyor! Bu o!"}]},
+  {"type": "spawn", "actors": [{"id": "hale_car", "kind": "vehicle", "vid": "suv", "color": "#0d0d0d", "at": {"pos": [640, -150]}, "yaw": 0.0, "driver": "flee", "speed": 24}]},
+  {"type": "pursue", "text": "Hale'in aracını durdur", "actor": "hale_car", "stop_health": 0.4, "escape_dist": 450, "speed": 24, "surrender": true, "checkpoint": true},
+  {"type": "dialogue", "lines": [
+   {"speaker": "Hale", "text": "Demir... Tıpkı kardeşin gibi. Ne sandın? Beni öldürürsen her şey düzelecek mi?"},
+   {"speaker": "Aras", "text": "Hayır. Seni öldürmeyeceğim, Hale. Claire'in haberi sabah çıkıyor. Defterin ve Sam'in ifadesiyle."},
+   {"speaker": "Aras", "text": "Sen hapiste çürürken herkes Emre'nin adını hatırlayacak. Bu yeterli."},
+   {"speaker": "Hale", "text": "Morrow seni..."},
+   {"speaker": "Aras", "text": "Morrow da seninle aynı manşette olacak. Sirenleri duyuyor musun? Bu sefer senin için geliyorlar."}]}
+ ],
+ "after_messages": [
+  {"from": "Claire Dunn", "text": "Manşet: 'Harbor Vale Limanında Silah Kaçakçılığı: Hale ve Yüzbaşı Morrow Gözaltında.' Emre'nin adı ilk satırda. Teşekkürler Aras."},
+  {"from": "Rahim", "text": "Lokantada senin için her zaman sıcak bir tabak var evlat. Emre seninle gurur duyardı."},
+  {"from": "Lena", "text": "Garaj seni bekliyor. İş çok, şehir hâlâ çılgın. Kalıyor musun?"}]
+}
+]
+}

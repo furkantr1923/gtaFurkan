@@ -1,0 +1,58 @@
+{
+"missions": [
+{
+ "id": "s01_lena_teslimat", "type": "side", "repeatable": true, "name": "Lena'nın Teslimatı", "subtitle": "Yan görev — tekrarlanabilir",
+ "giver": "Lena", "desc": "Lena'nın garajındaki aracı süre dolmadan ve hasarsız müşteriye teslim et.",
+ "start": {"loc": "lena_garage", "off": [-8, 0, 12]}, "requires": ["m02_eski_dostlar"],
+ "reward": {"money": 450, "skills": {"driving": 3}},
+ "objectives": [
+  {"type": "dialogue", "lines": [{"speaker": "Lena", "text": "Bir teslimat daha var. Kapının önündeki aracı müşteriye götür, çizik istemem!"}]},
+  {"type": "spawn", "actors": [{"id": "dcar", "kind": "vehicle", "vid": "hatch", "at": {"loc": "lena_garage", "off": [-8, 0, 16]}, "yaw": 1.57}]},
+  {"type": "enter_vehicle", "text": "Teslim aracına bin.", "actor": "dcar", "require_vehicle": "dcar"},
+  {"type": "drive_to", "text": "Aracı müşteriye teslim et.", "actor": "dcar", "target": {"pick": [{"loc": "pine_gas", "off": [8, 0, 4]}, {"loc": "door:hospital", "off": [0, 0, 8]}, {"loc": "beach", "off": [0, 0, 0]}, {"loc": "desert_gas", "off": [8, 0, 4]}, {"loc": "door:clothing_store", "off": [0, 0, 8]}]}, "radius": 9, "time_limit": 260, "min_health": 0.5}
+ ]
+},
+{
+ "id": "s02_rahim_dertleri", "type": "side", "name": "Rahim'in Dertleri", "subtitle": "Yan görev",
+ "giver": "Rahim", "desc": "Rahim'den haraç toplayan serserileri lokantadan uzaklaştır.",
+ "start": {"loc": "door:rahim_diner", "off": [-4, 0, 6]}, "requires": ["m03_izler"],
+ "reward": {"money": 500, "skills": {"stamina": 4}},
+ "objectives": [
+  {"type": "dialogue", "lines": [
+   {"speaker": "Rahim", "text": "Şu üç serseri her hafta 'koruma parası' diye geliyor. Siyah Çapa'nın tetikçileri değiller, sadece mahalle zorbaları."},
+   {"speaker": "Rahim", "text": "Kimseyi öldürme oğlum. Yumrukların yeter. Polis zaten bahane arıyor."}]},
+  {"type": "spawn", "actors": [{"group": "thugs", "kind": "npc", "role": "enemy", "weapon": "", "count": 3, "spread": 5, "at": {"loc": "door:rahim_diner", "off": [0, 0, 12]}, "behavior": "enemy", "health": 70, "cash": 20}]},
+  {"type": "kill", "text": "Serserileri etkisiz hâle getir", "group": ["thugs"]},
+  {"type": "dialogue", "lines": [{"speaker": "Rahim", "text": "Bir daha buralara uğrayacaklarını sanmam. Gel, sana çorba ısmarlayayım."}]}
+ ]
+},
+{
+ "id": "s03_fotograf", "type": "side", "name": "Şehrin Fotoğrafları", "subtitle": "Yan görev — Claire",
+ "giver": "Claire", "desc": "Claire'in yeni dizisi için Harbor Vale'in üç simge noktasını ziyaret et.",
+ "start": {"loc": "door:nightclub", "off": [-5, 0, 8]}, "requires": ["m06_gazeteci"],
+ "reward": {"money": 700, "skills": {"stamina": 3}},
+ "objectives": [
+  {"type": "dialogue", "lines": [{"speaker": "Claire", "text": "Haber dizim için şehrin ruhunu yakalayan kareler lazım: eski fener, Granit Zirvesi ve batı köprüsü. Bana yardım eder misin?"}]},
+  {"type": "goto", "text": "Eski Fener'e git.", "target": {"loc": "lighthouse", "off": [0, 0, 10]}, "radius": 12},
+  {"type": "dialogue", "lines": [{"speaker": "Aras", "text": "Güzel bir kare. Fener hâlâ yanıyor, kimse bekçi olmasa da."}]},
+  {"type": "goto", "text": "Batı köprüsüne git.", "target": {"pos": [-455, 47]}, "radius": 14},
+  {"type": "dialogue", "lines": [{"speaker": "Aras", "text": "Nehir buradan hep huzurlu görünür."}]},
+  {"type": "goto", "text": "Granit Zirvesi'ne çık.", "target": {"loc": "summit", "off": [0, 0, 0]}, "radius": 12},
+  {"type": "dialogue", "lines": [{"speaker": "Aras", "text": "Bütün Harbor Vale ayaklarımın altında. Claire bayılacak."}]}
+ ]
+},
+{
+ "id": "s04_kacak_motor", "type": "side", "name": "Kaçak Motor", "subtitle": "Yan görev — Lena",
+ "giver": "Lena", "desc": "Çalınan bir motosikleti Pine Creek'ten geri getir.",
+ "start": {"loc": "lena_garage", "off": [8, 0, 12]}, "requires": ["m04_takip"],
+ "reward": {"money": 900, "skills": {"driving": 5}},
+ "objectives": [
+  {"type": "dialogue", "lines": [{"speaker": "Lena", "text": "Müşterimin Stallion'ını çaldılar. Pine Creek benzinliğinde görülmüş. Geri getir, sana komisyon veririm."}]},
+  {"type": "spawn", "actors": [{"id": "bike", "kind": "vehicle", "vid": "motorbike", "color": "#f39c12", "at": {"loc": "pine_gas", "off": [6, 0, 8]}, "yaw": 0},
+   {"group": "thieves", "kind": "npc", "role": "enemy", "weapon": "pistol", "count": 2, "spread": 6, "at": {"loc": "pine_gas", "off": [0, 0, 10]}, "behavior": "guard", "accuracy": 0.2}]},
+  {"type": "enter_vehicle", "text": "Çalınan motosiklete bin.", "actor": "bike", "require_vehicle": "bike"},
+  {"type": "drive_to", "text": "Motosikleti Lena'nın Garajı'na getir.", "actor": "bike", "target": {"loc": "lena_garage", "off": [0, 0, 7]}, "radius": 8}
+ ]
+}
+]
+}

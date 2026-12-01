@@ -1,0 +1,13 @@
+# Godot
+.godot/
+*.translation
+export_credentials.cfg
+# derleme çıktıları
+build/
+*.exe
+*.pck
+*.zip
+# sistem
+.DS_Store
+Thumbs.db
+__pycache__/
